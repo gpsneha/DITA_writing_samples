@@ -1,0 +1,30 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en"><head><meta charset="UTF-8"><meta name="DC.rights.owner" content="(C) Copyright 2026"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="DC.type" content="task"><meta name="description" content="Review cycle-count variances and post approved inventory adjustments in ApexERP Inventory to reconcile physical and book stock balances."><meta name="DC.format" content="HTML5"><meta name="DC.identifier" content="task_approve_stock_adjustment"><title>Approving a Physical Inventory Stock Adjustment</title><link rel="stylesheet" type="text/css" href="../commonltr.css"></head><body id="task_approve_stock_adjustment"><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+    <h1 class="title topictitle1" id="ariaid-title1">Approving a Physical Inventory Stock Adjustment</h1>
+    
+    <div class="body taskbody"><p class="shortdesc">Review cycle-count variances and post approved inventory adjustments in <span class="keyword">ApexERP Inventory</span> to reconcile physical and book stock balances.</p>
+        <section class="section prereq">
+            <p class="p">You are logged into <span class="keyword">ApexERP Inventory</span> with active warehouse permissions assigned to your user profile.</p>
+            <p class="p">You hold the <strong class="ph b">Warehouse Supervisor</strong> role with authorization to approve inventory variances exceeding threshold limits.</p>
+        </section>
+        <section><ol class="ol steps"><li class="li step stepexpand">
+                <span class="ph cmd">Open the <span class="ph uicontrol">Manage Physical Inventory Count</span> application in <span class="keyword">ApexERP Inventory</span>.</span>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Filter the worklist by <span class="ph uicontrol">Plant</span>, <span class="ph uicontrol">Storage Location</span>, and status <span class="ph uicontrol">Counted - Pending Approval</span>.</span>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Select a physical inventory document to inspect line-item quantity and valuation variances.</span>
+                <div class="itemgroup info">
+                    <p class="p">Compare the <span class="ph uicontrol">Book Quantity</span> against the <span class="ph uicontrol">Counted Quantity</span> to verify whether variances fall within acceptable tolerance thresholds.</p>
+                </div>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Enter a mandatory <span class="ph uicontrol">Reason Code</span> (such as damaged stock, shrinkage, or unit-of-measure correction) for any item with a non-zero variance.</span>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Select <span class="ph uicontrol">Post Difference</span> to approve the adjustment and update financial and warehouse records.</span>
+                <div class="itemgroup info">
+                    <div class="note caution note_caution"><span class="note__title">CAUTION:</span> <div class="note__body">Posted material documents cannot be edited directly. To correct an error, post a reversal document using the corresponding reversal movement type.</div></div>
+                </div>
+            </li></ol></section>
+        <section class="section result"><span class="keyword">ApexERP Inventory</span> posts a physical inventory adjustment document (movement type <code class="ph codeph">701</code> for surplus or <code class="ph codeph">702</code> for shortage) and updates book stock to match the physical count.</section>
+    </div>
+</article></main></body></html>

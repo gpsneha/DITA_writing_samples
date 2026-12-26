@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="task_post_goods_receipt">
+    <title>Posting a Goods Receipt for a Purchase Order</title>
+    <shortdesc>Record incoming vendor deliveries in <keyword keyref="product-name"/> to update warehouse inventory balances and generate a material document.</shortdesc>
+    <taskbody>
+        <prereq>
+            <p conref="../reuse/common-components.dita#common_warehouse_components/prereq_system_access"/>
+            <note conref="../reuse/common-components.dita#common_warehouse_components/note_po_verification"/>
+        </prereq>
+        <steps>
+            <step>
+                <cmd>Open the <uicontrol>Post Goods Movement</uicontrol> application from the <keyword keyref="product-name"/> launchpad.</cmd>
+            </step>
+            <step>
+                <cmd>Select <uicontrol>Goods Receipt</uicontrol> from the transaction dropdown list and <uicontrol>Purchase Order</uicontrol> from the reference document list.</cmd>
+            </step>
+            <step>
+                <cmd>Enter the purchase order number and press <uicontrol>Enter</uicontrol> to load the open line items.</cmd>
+                <info>
+                    <p>Verify that movement type <codeph>101</codeph> (Goods Receipt for Purchase Order) populates automatically in the header.</p>
+                </info>
+            </step>
+            <step>
+                <cmd>Confirm the received quantity, storage location, and batch number for each delivered line item.</cmd>
+            </step>
+            <step>
+                <cmd>Select the <uicontrol>Item OK</uicontrol> checkbox for every line item you want to post.</cmd>
+            </step>
+            <step>
+                <cmd>Select <uicontrol>Check</uicontrol> to validate the document for missing fields or tolerance variances, then select <uicontrol>Post</uicontrol>.</cmd>
+                <info>
+                    <note conref="../reuse/common-components.dita#common_warehouse_components/note_irreversible_posting"/>
+                </info>
+            </step>
+        </steps>
+        <result><keyword keyref="product-name"/> generates a 10-digit material document number and increases unrestricted-use inventory in the target storage location.</result>
+        <example>
+            <p>To receive 500 units of raw packaging material against purchase order <codeph>4500019284</codeph> into storage location <codeph>WH01</codeph>:</p>
+            <ol>
+                <li>Select <uicontrol>Goods Receipt</uicontrol> &gt; <uicontrol>Purchase Order</uicontrol> and enter <codeph>4500019284</codeph>.</li>
+                <li>Enter <codeph>500</codeph> in the <uicontrol>Qty in Unit of Entry</uicontrol> field and <codeph>WH01</codeph> in the <uicontrol>Storage Location</uicontrol> field.</li>
+                <li>Select <uicontrol>Item OK</uicontrol> and click <uicontrol>Post</uicontrol> to generate the material document.</li>
+            </ol>
+        </example>
+    </taskbody>
+</task>

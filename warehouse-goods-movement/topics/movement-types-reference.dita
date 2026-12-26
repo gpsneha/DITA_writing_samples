@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="ref_movement_types">
+    <title>Goods Movement Types and Error Codes Reference</title>
+    <shortdesc>Reference guide for standard movement type codes, inventory impacts, and validation error resolutions in <keyword keyref="product-name"/>.</shortdesc>
+    <refbody>
+        <section id="section_movement_code_table">
+            <title>Standard Movement Types</title>
+            <p>Each transaction in <keyword keyref="module-name"/> requires a three-digit movement type code that controls stock quantity updates and general ledger account postings:</p>
+            <table frame="all" rowsep="1" colsep="1">
+                <tgroup cols="4">
+                    <colspec colname="c1" colwidth="1*"/>
+                    <colspec colname="c2" colwidth="1.8*"/>
+                    <colspec colname="c3" colwidth="1.2*"/>
+                    <colspec colname="c4" colwidth="2.2*"/>
+                    <thead>
+                        <row>
+                            <entry>Code</entry>
+                            <entry>Movement Type</entry>
+                            <entry>Stock Impact</entry>
+                            <entry>Typical Business Scenario</entry>
+                        </row>
+                    </thead>
+                    <tbody>
+                        <row>
+                            <entry><codeph>101</codeph></entry>
+                            <entry>Goods Receipt for Purchase Order</entry>
+                            <entry>Increase (+)</entry>
+                            <entry>Receiving ordered materials from an external vendor into warehouse stock.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>102</codeph></entry>
+                            <entry>Goods Receipt Reversal</entry>
+                            <entry>Decrease (-)</entry>
+                            <entry>Canceling an erroneous <codeph>101</codeph> posting before invoice verification.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>201</codeph></entry>
+                            <entry>Goods Issue for Cost Center</entry>
+                            <entry>Decrease (-)</entry>
+                            <entry>Issuing maintenance supplies or consumables directly to an internal department.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>311</codeph></entry>
+                            <entry>Transfer Posting in Plant</entry>
+                            <entry>Neutral (0)</entry>
+                            <entry>Relocating unrestricted-use stock from one storage location to another within the same plant.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>321</codeph></entry>
+                            <entry>Quality Inspection to Unrestricted</entry>
+                            <entry>Neutral (0)</entry>
+                            <entry>Releasing inspected stock for operational use after quality assurance approval.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>701</codeph></entry>
+                            <entry>Inventory Difference: Surplus</entry>
+                            <entry>Increase (+)</entry>
+                            <entry>Adjusting book stock upward when physical cycle count exceeds system records.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>702</codeph></entry>
+                            <entry>Inventory Difference: Shortage</entry>
+                            <entry>Decrease (-)</entry>
+                            <entry>Adjusting book stock downward when physical cycle count is lower than system records.</entry>
+                        </row>
+                    </tbody>
+                </tgroup>
+            </table>
+        </section>
+        <section id="section_error_codes">
+            <title>Common Posting Validation Errors</title>
+            <table frame="all" rowsep="1" colsep="1">
+                <tgroup cols="3">
+                    <colspec colname="c1" colwidth="1.2*"/>
+                    <colspec colname="c2" colwidth="2*"/>
+                    <colspec colname="c3" colwidth="2.5*"/>
+                    <thead>
+                        <row>
+                            <entry>Error Code</entry>
+                            <entry>Message</entry>
+                            <entry>Resolution</entry>
+                        </row>
+                    </thead>
+                    <tbody>
+                        <row>
+                            <entry><codeph>M7-021</codeph></entry>
+                            <entry>Deficit of unrestricted-use stock</entry>
+                            <entry>Verify available batch quantities in the source storage location or complete pending goods receipts before posting.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>M7-064</codeph></entry>
+                            <entry>Purchase order item already fully delivered</entry>
+                            <entry>Confirm whether an over-delivery tolerance applies or request a purchase order quantity update from Procurement.</entry>
+                        </row>
+                        <row>
+                            <entry><codeph>M7-053</codeph></entry>
+                            <entry>Posting only possible in current or previous period</entry>
+                            <entry>Update the <uicontrol>Posting Date</uicontrol> field to an open accounting period.</entry>
+                        </row>
+                    </tbody>
+                </tgroup>
+            </table>
+        </section>
+    </refbody>
+</reference>

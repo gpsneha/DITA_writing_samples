@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="task_approve_stock_adjustment" audience="supervisor">
+    <title>Approving a Physical Inventory Stock Adjustment</title>
+    <shortdesc>Review cycle-count variances and post approved inventory adjustments in <keyword keyref="product-name"/> to reconcile physical and book stock balances.</shortdesc>
+    <taskbody>
+        <prereq>
+            <p conref="../reuse/common-components.dita#common_warehouse_components/prereq_system_access"/>
+            <p>You hold the <b>Warehouse Supervisor</b> role with authorization to approve inventory variances exceeding threshold limits.</p>
+        </prereq>
+        <steps>
+            <step>
+                <cmd>Open the <uicontrol>Manage Physical Inventory Count</uicontrol> application in <keyword keyref="product-name"/>.</cmd>
+            </step>
+            <step>
+                <cmd>Filter the worklist by <uicontrol>Plant</uicontrol>, <uicontrol>Storage Location</uicontrol>, and status <uicontrol>Counted - Pending Approval</uicontrol>.</cmd>
+            </step>
+            <step>
+                <cmd>Select a physical inventory document to inspect line-item quantity and valuation variances.</cmd>
+                <info>
+                    <p>Compare the <uicontrol>Book Quantity</uicontrol> against the <uicontrol>Counted Quantity</uicontrol> to verify whether variances fall within acceptable tolerance thresholds.</p>
+                </info>
+            </step>
+            <step>
+                <cmd>Enter a mandatory <uicontrol>Reason Code</uicontrol> (such as damaged stock, shrinkage, or unit-of-measure correction) for any item with a non-zero variance.</cmd>
+            </step>
+            <step>
+                <cmd>Select <uicontrol>Post Difference</uicontrol> to approve the adjustment and update financial and warehouse records.</cmd>
+                <info>
+                    <note conref="../reuse/common-components.dita#common_warehouse_components/note_irreversible_posting"/>
+                </info>
+            </step>
+        </steps>
+        <result><keyword keyref="product-name"/> posts a physical inventory adjustment document (movement type <codeph>701</codeph> for surplus or <codeph>702</codeph> for shortage) and updates book stock to match the physical count.</result>
+    </taskbody>
+</task>

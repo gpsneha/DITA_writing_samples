@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="common_warehouse_components">
+    <title>Reusable Warehouse Components</title>
+    <body>
+        <note id="note_po_verification" type="important">Verify the purchase order number and physical delivery quantity before posting a goods movement in <keyword keyref="product-name"/>.</note>
+        <note id="note_irreversible_posting" type="caution">Posted material documents cannot be edited directly. To correct an error, post a reversal document using the corresponding reversal movement type.</note>
+        <p id="prereq_system_access">You are logged into <keyword keyref="product-name"/> with active warehouse permissions assigned to your user profile.</p>
+    </body>
+</topic>

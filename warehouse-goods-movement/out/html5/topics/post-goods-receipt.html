@@ -1,0 +1,40 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en"><head><meta charset="UTF-8"><meta name="DC.rights.owner" content="(C) Copyright 2026"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="DC.type" content="task"><meta name="description" content="Record incoming vendor deliveries in ApexERP Inventory to update warehouse inventory balances and generate a material document."><meta name="DC.format" content="HTML5"><meta name="DC.identifier" content="task_post_goods_receipt"><title>Posting a Goods Receipt for a Purchase Order</title><link rel="stylesheet" type="text/css" href="../commonltr.css"></head><body id="task_post_goods_receipt"><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+    <h1 class="title topictitle1" id="ariaid-title1">Posting a Goods Receipt for a Purchase Order</h1>
+    
+    <div class="body taskbody"><p class="shortdesc">Record incoming vendor deliveries in <span class="keyword">ApexERP Inventory</span> to update warehouse inventory balances and generate a material document.</p>
+        <section class="section prereq">
+            <p class="p">You are logged into <span class="keyword">ApexERP Inventory</span> with active warehouse permissions assigned to your user profile.</p>
+            <div class="note important note_important"><span class="note__title">Important:</span> <div class="note__body">Verify the purchase order number and physical delivery quantity before posting a goods movement in <span class="keyword">ApexERP Inventory</span>.</div></div>
+        </section>
+        <section><ol class="ol steps"><li class="li step stepexpand">
+                <span class="ph cmd">Open the <span class="ph uicontrol">Post Goods Movement</span> application from the <span class="keyword">ApexERP Inventory</span> launchpad.</span>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Select <span class="ph uicontrol">Goods Receipt</span> from the transaction dropdown list and <span class="ph uicontrol">Purchase Order</span> from the reference document list.</span>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Enter the purchase order number and press <span class="ph uicontrol">Enter</span> to load the open line items.</span>
+                <div class="itemgroup info">
+                    <p class="p">Verify that movement type <code class="ph codeph">101</code> (Goods Receipt for Purchase Order) populates automatically in the header.</p>
+                </div>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Confirm the received quantity, storage location, and batch number for each delivered line item.</span>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Select the <span class="ph uicontrol">Item OK</span> checkbox for every line item you want to post.</span>
+            </li><li class="li step stepexpand">
+                <span class="ph cmd">Select <span class="ph uicontrol">Check</span> to validate the document for missing fields or tolerance variances, then select <span class="ph uicontrol">Post</span>.</span>
+                <div class="itemgroup info">
+                    <div class="note caution note_caution"><span class="note__title">CAUTION:</span> <div class="note__body">Posted material documents cannot be edited directly. To correct an error, post a reversal document using the corresponding reversal movement type.</div></div>
+                </div>
+            </li></ol></section>
+        <section class="section result"><span class="keyword">ApexERP Inventory</span> generates a 10-digit material document number and increases unrestricted-use inventory in the target storage location.</section>
+        <section class="example">
+            <p class="p">To receive 500 units of raw packaging material against purchase order <code class="ph codeph">4500019284</code> into storage location <code class="ph codeph">WH01</code>:</p>
+            <ol class="ol">
+                <li class="li">Select <span class="ph uicontrol">Goods Receipt</span> &gt; <span class="ph uicontrol">Purchase Order</span> and enter <code class="ph codeph">4500019284</code>.</li>
+                <li class="li">Enter <code class="ph codeph">500</code> in the <span class="ph uicontrol">Qty in Unit of Entry</span> field and <code class="ph codeph">WH01</code> in the <span class="ph uicontrol">Storage Location</span> field.</li>
+                <li class="li">Select <span class="ph uicontrol">Item OK</span> and click <span class="ph uicontrol">Post</span> to generate the material document.</li>
+            </ol>
+        </section>
+    </div>
+</article></main></body></html>

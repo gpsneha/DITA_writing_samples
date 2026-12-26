@@ -1,0 +1,89 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en"><head><meta charset="UTF-8"><meta name="DC.rights.owner" content="(C) Copyright 2026"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="DC.type" content="reference"><meta name="description" content="Reference guide for standard movement type codes, inventory impacts, and validation error resolutions in ApexERP Inventory."><meta name="DC.format" content="HTML5"><meta name="DC.identifier" content="ref_movement_types"><title>Goods Movement Types and Error Codes Reference</title><link rel="stylesheet" type="text/css" href="../commonltr.css"></head><body id="ref_movement_types"><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+    <h1 class="title topictitle1" id="ariaid-title1">Goods Movement Types and Error Codes Reference</h1>
+    
+    <div class="body refbody"><p class="shortdesc">Reference guide for standard movement type codes, inventory impacts, and validation error resolutions in <span class="keyword">ApexERP Inventory</span>.</p>
+        <section class="section" id="ref_movement_types__section_movement_code_table"><h2 class="title sectiontitle">Standard Movement Types</h2>
+            
+            <p class="p">Each transaction in <span class="keyword">Goods Movement</span> requires a three-digit movement type code that controls stock quantity updates and general ledger account postings:</p>
+            <table class="table frame-all"><caption></caption><colgroup><col style="width:16.129032258064516%"><col style="width:29.03225806451613%"><col style="width:19.35483870967742%"><col style="width:35.483870967741936%"></colgroup><thead class="thead">
+                        <tr class="row">
+                            <th class="entry colsep-1 rowsep-1" id="ref_movement_types__section_movement_code_table__entry__1">Code</th>
+                            <th class="entry colsep-1 rowsep-1" id="ref_movement_types__section_movement_code_table__entry__2">Movement Type</th>
+                            <th class="entry colsep-1 rowsep-1" id="ref_movement_types__section_movement_code_table__entry__3">Stock Impact</th>
+                            <th class="entry rowsep-1" id="ref_movement_types__section_movement_code_table__entry__4">Typical Business Scenario</th>
+                        </tr>
+                    </thead><tbody class="tbody">
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__1"><code class="ph codeph">101</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__2">Goods Receipt for Purchase Order</td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__3">Increase (+)</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__4">Receiving ordered materials from an external vendor into warehouse stock.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__1"><code class="ph codeph">102</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__2">Goods Receipt Reversal</td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__3">Decrease (-)</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__4">Canceling an erroneous <code class="ph codeph">101</code> posting before invoice verification.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__1"><code class="ph codeph">201</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__2">Goods Issue for Cost Center</td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__3">Decrease (-)</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__4">Issuing maintenance supplies or consumables directly to an internal department.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__1"><code class="ph codeph">311</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__2">Transfer Posting in Plant</td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__3">Neutral (0)</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__4">Relocating unrestricted-use stock from one storage location to another within the same plant.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__1"><code class="ph codeph">321</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__2">Quality Inspection to Unrestricted</td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__3">Neutral (0)</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__4">Releasing inspected stock for operational use after quality assurance approval.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__1"><code class="ph codeph">701</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__2">Inventory Difference: Surplus</td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__3">Increase (+)</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_movement_code_table__entry__4">Adjusting book stock upward when physical cycle count exceeds system records.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1" headers="ref_movement_types__section_movement_code_table__entry__1"><code class="ph codeph">702</code></td>
+                            <td class="entry colsep-1" headers="ref_movement_types__section_movement_code_table__entry__2">Inventory Difference: Shortage</td>
+                            <td class="entry colsep-1" headers="ref_movement_types__section_movement_code_table__entry__3">Decrease (-)</td>
+                            <td class="entry" headers="ref_movement_types__section_movement_code_table__entry__4">Adjusting book stock downward when physical cycle count is lower than system records.</td>
+                        </tr>
+                    </tbody></table>
+        </section>
+        <section class="section" id="ref_movement_types__section_error_codes"><h2 class="title sectiontitle">Common Posting Validation Errors</h2>
+            
+            <table class="table frame-all"><caption></caption><colgroup><col style="width:21.052631578947366%"><col style="width:35.08771929824561%"><col style="width:43.859649122807014%"></colgroup><thead class="thead">
+                        <tr class="row">
+                            <th class="entry colsep-1 rowsep-1" id="ref_movement_types__section_error_codes__entry__1">Error Code</th>
+                            <th class="entry colsep-1 rowsep-1" id="ref_movement_types__section_error_codes__entry__2">Message</th>
+                            <th class="entry rowsep-1" id="ref_movement_types__section_error_codes__entry__3">Resolution</th>
+                        </tr>
+                    </thead><tbody class="tbody">
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_error_codes__entry__1"><code class="ph codeph">M7-021</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_error_codes__entry__2">Deficit of unrestricted-use stock</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_error_codes__entry__3">Verify available batch quantities in the source storage location or complete pending goods receipts before posting.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_error_codes__entry__1"><code class="ph codeph">M7-064</code></td>
+                            <td class="entry colsep-1 rowsep-1" headers="ref_movement_types__section_error_codes__entry__2">Purchase order item already fully delivered</td>
+                            <td class="entry rowsep-1" headers="ref_movement_types__section_error_codes__entry__3">Confirm whether an over-delivery tolerance applies or request a purchase order quantity update from Procurement.</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="entry colsep-1" headers="ref_movement_types__section_error_codes__entry__1"><code class="ph codeph">M7-053</code></td>
+                            <td class="entry colsep-1" headers="ref_movement_types__section_error_codes__entry__2">Posting only possible in current or previous period</td>
+                            <td class="entry" headers="ref_movement_types__section_error_codes__entry__3">Update the <span class="ph uicontrol">Posting Date</span> field to an open accounting period.</td>
+                        </tr>
+                    </tbody></table>
+        </section>
+    </div>
+</article></main></body></html>

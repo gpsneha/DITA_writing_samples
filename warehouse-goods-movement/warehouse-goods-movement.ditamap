@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="map_warehouse_goods_movement">
+    <title>Enterprise Warehouse Goods Movement Guide</title>
+
+    <!-- Reusable product and module variables (keydefs) -->
+    <keydef keys="product-name">
+        <topicmeta>
+            <keywords>
+                <keyword>ApexERP Inventory</keyword>
+            </keywords>
+        </topicmeta>
+    </keydef>
+    <keydef keys="module-name">
+        <topicmeta>
+            <keywords>
+                <keyword>Goods Movement</keyword>
+            </keywords>
+        </topicmeta>
+    </keydef>
+
+    <!-- Map hierarchy -->
+    <topichead navtitle="Warehouse Goods Movement User Guide">
+        <topicref href="topics/what-is-goods-movement.dita"/>
+        <topicref href="topics/post-goods-receipt.dita"/>
+        <topicref href="topics/approve-stock-adjustment.dita"/>
+        <topicref href="topics/movement-types-reference.dita"/>
+    </topichead>
+</map>

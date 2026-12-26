@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="concept_what_is_goods_movement">
+    <title>Goods Movement Overview</title>
+    <shortdesc>Goods movements record physical inventory changes across warehouse storage locations, plants, and external partners in <keyword keyref="product-name"/>.</shortdesc>
+    <conbody>
+        <p>The <keyword keyref="module-name"/> module tracks every inbound, outbound, and internal stock transaction by generating an immutable material document and updating real-time inventory balances.</p>
+        <p>Using <keyword keyref="module-name"/>, warehouse teams can:</p>
+        <ul>
+            <li>Record incoming vendor deliveries against purchase orders.</li>
+            <li>Transfer inventory between storage bins, plants, or quality inspection zones.</li>
+            <li>Issue raw materials or finished goods to production and outbound shipments.</li>
+            <li>Maintain a complete audit trail of stock quantities and financial valuations.</li>
+        </ul>
+        <section id="section_movement_types">
+            <title>Core Goods Movement Categories</title>
+            <p><keyword keyref="product-name"/> classifies inventory transactions into three primary categories:</p>
+            <ul>
+                <li>
+                    <p><b>Goods Receipt (GR):</b> Increases unrestricted or quality-inspection stock when materials arrive from an external vendor or production line.</p>
+                </li>
+                <li>
+                    <p><b>Goods Issue (GI):</b> Decreases warehouse stock when materials are consumed by production, scrapped, or shipped to a customer.</p>
+                </li>
+                <li>
+                    <p><b>Transfer Posting (TP):</b> Moves stock between storage locations or changes stock status (such as releasing stock from quality inspection to unrestricted use) without altering total plant inventory.</p>
+                </li>
+            </ul>
+        </section>
+        <section id="section_stock_statuses">
+            <title>Inventory Stock Statuses</title>
+            <p>Each posted transaction assigns inventory to one of three operational statuses:</p>
+            <ul>
+                <li>
+                    <p><b>Unrestricted-Use Stock:</b> Available immediately for order fulfillment, production staging, or transfer.</p>
+                </li>
+                <li>
+                    <p><b>Quality Inspection Stock:</b> Held pending incoming quality assurance checks before operational release.</p>
+                </li>
+                <li>
+                    <p><b>Blocked Stock:</b> Restricted from movement or consumption due to damage, expiration, or variance investigation.</p>
+                </li>
+            </ul>
+        </section>
+    </conbody>
+</concept>
